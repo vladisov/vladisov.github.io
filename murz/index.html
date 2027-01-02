@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-public>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murz, a robot roommate in the making</title>
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Murz, a robot roommate in the making">
+  <meta property="og:description" content="A robot roommate in the making: what's new, what we tried, and where we are.">
+  <meta property="og:image" content="https://vladisov.github.io/murz/media/hero.jpg">
+  <meta property="og:url" content="https://vladisov.github.io/murz/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="A robot roommate in the making: what's new, what we tried, and where we are.">
+  <link rel="icon" href="icon.svg">
+  <script>
+    (() => {
+      let saved = 'auto';
+      // The public website has no theme button, so it always follows the visitor's device.
+      if (!('public' in document.documentElement.dataset)) try { saved = localStorage.getItem('starlight-theme') || 'auto'; } catch {}
+      const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="flow.css?v=c945809e">
+</head>
+<body>
+  <header class="top">
+    <span class="home"><span class="mark" aria-hidden="true"></span>MURZ</span>
+    <p class="live" id="live" role="status">Loading</p>
+  </header>
+
+  <section class="hero">
+    <video id="hero" poster="media/hero.jpg" src="media/hero.mp4" muted loop playsinline preload="metadata" aria-label="Simulated Murz stands on a rug in a cosy living room, looks around, crouches and stands tall."></video>
+    <div class="hero-text">
+      <h1 id="title">Murz</h1>
+      <p id="goal">Reading the project records</p>
+      <p id="now"></p>
+    </div>
+  </section>
+
+  <nav class="jump" aria-label="On this page"><a href="#where">Where we are</a><a href="#notes">Release notes</a><a href="#meet">Meet Murz</a><a href="#try">Experiments</a></nav>
+
+  <section class="where">
+    <h2 id="where">Where we are</h2>
+    <ol id="journey" class="journey" aria-label="The seven big steps on the roadmap"></ol>
+  </section>
+
+  <main>
+
+    <section class="notes">
+      <h2 id="notes">Release notes</h2>
+      <div id="note-list"></div>
+    </section>
+
+    <section class="meet">
+      <h2 id="meet">Meet Murz</h2>
+      <div class="meet-main">
+        <div class="spin" id="spin" role="slider" tabindex="0" aria-label="Turn Murz around" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+          <video src="media/spin.mp4" poster="media/spin.jpg" muted playsinline preload="auto"></video>
+          <span>Drag to turn</span>
+        </div>
+        <dl id="facts"></dl>
+      </div>
+      <ul id="faces" class="faces" aria-label="The eight faces Murz can make"></ul>
+      <h3>What it can already do in simulation</h3>
+      <div id="skills" class="skills"></div>
+    </section>
+
+    <section class="lab">
+      <h2 id="try">Experiments</h2>
+      <p>New ideas we tried, in simulation, on recordings or on the robot's computer. None of them moves the real robot yet. Newest first.</p>
+      <div id="lab"></div>
+    </section>
+
+  </main>
+
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module" src="flow.js?v=6298ed70"></script>
+</body>
+</html>
